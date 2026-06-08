@@ -1,0 +1,23 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: librechat
+  title: LibreChat
+  description: LibreChat customized for the MK local Talos cluster.
+  annotations:
+    github.com/project-slug: Marques-net/LibreChat
+    backstage.io/source-location: url:https://github.com/Marques-net/LibreChat/tree/localab/librechat-v0.8.6
+    backstage.io/kubernetes-cluster: mk-local-cluster
+    backstage.io/kubernetes-label-selector: app.kubernetes.io/instance=librechat
+    backstage.io/kubernetes-namespace: librechat
+  links:
+    - url: http://192.168.0.100:32116/
+      title: LibreChat NodePort
+      icon: dashboard
+spec:
+  type: website
+  lifecycle: production
+  owner: guests
+  system: mylab-local-platform
+  dependsOn:
+    - resource:default/mk-local-cluster
